@@ -57,6 +57,12 @@ function buildOrderMetadata(items: CheckoutItem[]) {
   );
 }
 
+const EDITION_NOTE = {
+  en: "Limited edition of 100 per size and material. Certificate of Authenticity included.",
+  de: "Limitierte Auflage von 100 Exemplaren je Format und Material. Mit Echtheitszertifikat.",
+  hu: "Méretenként és anyagonként 100 példányos limitált kiadás, eredetiségigazolással.",
+};
+
 export async function createCheckout(items: CheckoutItem[], origin?: string, locale: "en" | "de" | "hu" = "en") {
   if (!Array.isArray(items) || items.length === 0) {
     throw new Error("Cannot create checkout without items.");
@@ -81,6 +87,7 @@ export async function createCheckout(items: CheckoutItem[], origin?: string, loc
     tax_id_collection: { enabled: true, required: "if_supported" },
     consent_collection: { terms_of_service: "required" },
     custom_text: {
+      submit: { message: EDITION_NOTE[locale] },
       terms_of_service_acceptance: {
         message: locale === "de"
           ? `Sie akzeptieren die [Allgemeinen Geschäftsbedingungen](${baseUrl}/terms). Der Druck kann nicht zurückgegeben werden; bei nachgewiesenem Transportschaden haben Sie Anspruch auf Ersatz. Aufgrund von Exportsanktionen liefern wir derzeit nicht nach Belarus und Russland.`

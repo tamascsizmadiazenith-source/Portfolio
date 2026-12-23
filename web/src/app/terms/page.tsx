@@ -30,6 +30,10 @@ export default function TermsPage() {
                 Each print is produced individually in the material, size and crop you choose. Colours on screen may
                 differ slightly from the printed work.
               </p>
+              <h2>Limited edition and certificate</h2>
+              <p>
+                Each photograph is sold as a limited edition of no more than 100 prints for each size and material. Every order is delivered with a Certificate of Authenticity (COA).
+              </p>
               <h2>Prices and payment</h2>
               <p>All prices are in euros and include any applicable VAT. Payment is made through Stripe.</p>
               <h2>Shipping</h2>
@@ -73,6 +77,10 @@ export default function TermsPage() {
               <p>
                 Jeder Druck wird einzeln in dem von Ihnen gewählten Material, Format und Bildausschnitt angefertigt.
                 Die Farben am Bildschirm können leicht vom gedruckten Werk abweichen.
+              </p>
+              <h2>Limitierte Auflage und Echtheitszertifikat</h2>
+              <p>
+                Jedes Motiv erscheint in einer limitierten Auflage von höchstens 100 Exemplaren je Format und Material. Jeder Bestellung liegt ein Echtheitszertifikat (Certificate of Authenticity, COA) bei.
               </p>
               <h2>Preise und Zahlung</h2>
               <p>
@@ -120,6 +128,10 @@ export default function TermsPage() {
               <p>
                 Minden nyomat egyedileg, az Ön által választott anyagban, méretben és képkivágással készül. A képernyőn
                 látható színek kis mértékben eltérhetnek a nyomtatott műtől.
+              </p>
+              <h2>Limitált kiadás és eredetiségigazolás</h2>
+              <p>
+                Minden fotó méretenként és anyagonként legfeljebb 100 példányos limitált kiadásban kapható. Minden rendeléshez eredetiségigazolás (Certificate of Authenticity, COA) jár.
               </p>
               <h2>Árak és fizetés</h2>
               <p>Minden ár euróban értendő, és tartalmazza az esetlegesen felszámítandó áfát. A fizetés a Stripe rendszerén keresztül történik.</p>

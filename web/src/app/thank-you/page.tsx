@@ -27,6 +27,9 @@ export default function ThankYouPage() {
           <p className="mt-6 text-lg leading-8 text-white/72">
             {l({ en: "Your payment was received. I will be in touch about the production and delivery of your print.", de: "Ihre Zahlung ist angekommen. Ich melde mich bei Ihnen, sobald es um die Fertigung und den Versand Ihres Drucks geht.", hu: "A fizetés beérkezett. Hamarosan jelentkezem a nyomat elkészítésével és szállításával kapcsolatban." })}
           </p>
+          <p className="mt-4 text-base leading-7 text-[#D4AF37]">
+            {l({ en: "Your limited edition print comes with a Certificate of Authenticity.", de: "Ihrem Druck aus limitierter Auflage liegt ein Echtheitszertifikat bei.", hu: "A limitált kiadású nyomathoz eredetiségigazolás jár." })}
+          </p>
           <Link
             href="/"
             className="mt-10 inline-block rounded-full bg-[#D4AF37] px-6 py-3 text-sm font-semibold text-[#0A0C10] transition hover:bg-[#c5992f]"

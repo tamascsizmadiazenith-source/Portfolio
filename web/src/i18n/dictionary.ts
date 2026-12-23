@@ -82,6 +82,10 @@ const dictionary = {
         Canvas: "Canvas",
       },
     },
+    edition: {
+      title: "Limited edition · Certificate of Authenticity",
+      text: "Each photograph is limited to 100 prints per size and material. Your order comes with a Certificate of Authenticity (COA).",
+    },
     checkout: {
       currentOrder: "Current order",
       reviewSelection: "Review your selection",
@@ -198,6 +202,10 @@ const dictionary = {
         Canvas: "Leinwand",
       },
     },
+    edition: {
+      title: "Limitierte Auflage · Echtheitszertifikat",
+      text: "Jedes Motiv ist je Format und Material auf 100 Exemplare limitiert. Ihrer Bestellung liegt ein Echtheitszertifikat (COA) bei.",
+    },
     checkout: {
       currentOrder: "Ihre Bestellung",
       reviewSelection: "Prüfen Sie Ihre Auswahl",
@@ -313,6 +321,10 @@ const dictionary = {
         Paper: "Papír",
         Canvas: "Vászon",
       },
+    },
+    edition: {
+      title: "Limitált kiadás · Eredetiségigazolás",
+      text: "Minden fotó méretenként és anyagonként 100 példányra limitált. A rendeléshez eredetiségigazolás (COA) jár.",
     },
     checkout: {
       currentOrder: "Jelenlegi rendelés",

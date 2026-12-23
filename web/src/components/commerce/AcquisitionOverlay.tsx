@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import EditionNotice from "@/components/commerce/EditionNotice";
 import { useCart } from "@/context/CartContext";
 import { useTranslation } from "@/i18n/dictionary";
 import { sizeGuideImages } from "@/data/size-guide-images";
@@ -181,6 +182,7 @@ export default function AcquisitionOverlay({ photo, onClose }: AcquisitionOverla
               <p className="text-xs uppercase tracking-[0.35em] text-white/50">{t("acquisition.eyebrow")}</p>
               <h3 className="mt-2 text-xl font-semibold text-white sm:mt-3 sm:text-3xl">{photo.title}</h3>
               <p className="mt-2 text-sm leading-6 text-white/70 sm:mt-4 sm:leading-7">{t("acquisition.subtitle")}</p>
+              <EditionNotice className="mt-4" />
             </div>
 
             <div className="space-y-3 rounded-[18px] border border-white/10 bg-[#0A0C10] p-4 sm:space-y-4 sm:rounded-[24px] sm:p-6">

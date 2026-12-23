@@ -18,6 +18,8 @@ function buildOrderText(session: Stripe.Checkout.Session, livemode: boolean) {
     "",
     ...items,
     "",
+    "Include the Certificate of Authenticity (limited edition: 100 per photo, size and material).",
+    "",
     `Total: ${((session.amount_total ?? 0) / 100).toFixed(2)} ${(session.currency ?? "eur").toUpperCase()}`,
     "",
     `Customer: ${customer?.name ?? "-"}`,

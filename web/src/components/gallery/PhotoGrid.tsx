@@ -102,7 +102,10 @@ export default function PhotoGrid({ photos }: PhotoGridProps) {
       )}
 
       {lightboxPhoto && (
-        <div className="fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-black/95 px-4 py-8 backdrop-blur-sm sm:items-center">
+        <div
+          className="fixed inset-0 z-[60] flex cursor-zoom-out items-start justify-center overflow-y-auto bg-black/95 px-4 py-8 backdrop-blur-sm sm:items-center"
+          onClick={() => setLightboxPhoto(null)}
+        >
           <button
             type="button"
             onClick={() => setLightboxPhoto(null)}
@@ -117,6 +120,7 @@ export default function PhotoGrid({ photos }: PhotoGridProps) {
             <div className="mb-6">
               <h3 className="text-2xl font-semibold text-white sm:text-3xl">{lightboxPhoto.title}</h3>
               <p className="mt-2 text-sm text-white/70">{t(`categories.${lightboxPhoto.category}`)}</p>
+              <p className="mt-2 text-sm font-medium text-[#D4AF37]">{t("edition.title")}</p>
             </div>
 
             <div className="relative mx-auto min-h-[60vh] max-h-[calc(100vh-10rem)] max-w-[1500px] overflow-hidden rounded-[28px] bg-slate-950 shadow-inner shadow-black/50 sm:min-h-[930px] sm:max-h-[calc(100vh-6rem)]">

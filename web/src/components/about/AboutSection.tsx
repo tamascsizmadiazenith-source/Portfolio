@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import EditionNotice from "@/components/commerce/EditionNotice";
 import { useLanguage, useLocalized } from "@/context/LanguageContext";
 
 export default function AboutSection() {
@@ -170,6 +171,7 @@ export default function AboutSection() {
                     </p>
                   </>
                 )}
+                <EditionNotice />
                 <div className="overflow-hidden rounded-[30px] border border-white/10 bg-[#0F1218] p-3 shadow-[0_25px_50px_rgba(0,0,0,0.24)]">
                   <div className="relative overflow-hidden rounded-[24px]">
                     <Image

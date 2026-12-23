@@ -314,7 +314,7 @@ export default function LienzerDolomitenTourPage() {
 
           {lightboxPhoto && (
             <div
-              className="fixed inset-0 z-[60] flex items-center justify-center bg-black/95 p-4 backdrop-blur-sm"
+              className="fixed inset-0 z-[60] flex cursor-zoom-out items-center justify-center bg-black/95 p-4 backdrop-blur-sm"
               onClick={() => setLightboxPhoto(null)}
             >
               <button
@@ -324,10 +324,7 @@ export default function LienzerDolomitenTourPage() {
               >
                 {l({ en: "Close", de: "Schließen", hu: "Bezárás" })}
               </button>
-              <div
-                className="relative h-[85vh] w-full max-w-6xl"
-                onClick={(e) => e.stopPropagation()}
-              >
+              <div className="relative h-[85vh] w-full max-w-6xl">
                 <Image
                   src={lightboxPhoto}
                   alt="Lienzer Dolomiten photo tour"

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import EditionNotice from "@/components/commerce/EditionNotice";
 import { useCart } from "@/context/CartContext";
 import { useTranslation } from "@/i18n/dictionary";
 
@@ -97,6 +98,7 @@ export default function CheckoutOverlay({ onClose }: CheckoutOverlayProps) {
                 {t("checkout.terms")}
               </Link>
             </p>
+            <EditionNotice className="mt-4" />
             {error && (
               <div className="mt-4 rounded-2xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-200">
                 {error}
