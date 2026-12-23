@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export type Locale = "en" | "hu";
+export type Locale = "en" | "de" | "hu";
 
 type LanguageContextValue = {
   locale: Locale;
@@ -18,14 +18,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === "en" || stored === "hu") {
+    if (stored === "en" || stored === "de" || stored === "hu") {
       setLocaleState(stored);
       return;
     }
     // Fall back to the browser's language on first visit.
-    if (window.navigator.language.toLowerCase().startsWith("hu")) {
-      setLocaleState("hu");
-    }
+    const browser = window.navigator.language.toLowerCase();
+    if (browser.startsWith("hu")) setLocaleState("hu");
+    else if (browser.startsWith("de")) setLocaleState("de");
   }, []);
 
   useEffect(() => {
@@ -46,4 +46,9 @@ export function useLanguage() {
   const ctx = useContext(LanguageContext);
   if (!ctx) throw new Error("useLanguage must be used within a LanguageProvider");
   return ctx;
+}
+
+export function useLocalized() {
+  const { locale } = useLanguage();
+  return <T,>(values: Record<Locale, T>) => values[locale];
 }

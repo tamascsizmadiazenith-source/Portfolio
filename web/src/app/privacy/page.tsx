@@ -202,21 +202,21 @@ export default function PrivacyPage() {
 
               <h2>Kapcsolatfelvételi űrlap és e-mail</h2>
               <p>
-                Ha ír nekem, a nevét, e-mail címét, az üzenet tárgyát és szövegét kezelem, hogy válaszolni tudjak (GDPR
+                Ha ír nekem, a nevét, e-mail-címét, az üzenet tárgyát és szövegét kezelem, hogy válaszolni tudjak (GDPR
                 6. cikk (1) bekezdés b) vagy f) pont).
               </p>
 
               <h2>Hírlevél</h2>
               <p>
-                Ha feliratkozik, az e-mail címét és a hozzájárulás időpontját kezelem, hogy a nyomatokról és
+                Ha feliratkozik, az e-mail-címét és a hozzájárulás időpontját kezelem, hogy a nyomatokról és
                 workshopokról híreket küldhessek (GDPR 6. cikk (1) bekezdés a) pont). A hozzájárulását bármikor
-                visszavonhatja a(z) {email} címre küldött e-maillel.
+                visszavonhatja a {email} címre küldött e-maillel.
               </p>
 
               <h2>Rendelés és fizetés</h2>
               <p>
-                A fizetéseket a Stripe Payments Europe, Ltd. (Írország) kezeli. A Stripe a nevét, e-mail címét,
-                számlázási és szállítási címét, fizetési adatait és – ha megadja – adószámát gyűjti. A rendelés, a
+                A fizetéseket a Stripe Payments Europe, Ltd. (Írország) kezeli. A Stripe a nevét, e-mail-címét,
+                számlázási és szállítási címét, fizetési adatait és – ha megadja – adószámát gyűjti. A rendelési,
                 kapcsolattartási és címadatokat megkapom, e-mailben is, a teljes bankkártyaszámot azonban nem. Ha elmenti
                 a fizetési módot, azt a Stripe tárolja a későbbi vásárlásokhoz. Az adatkezelés a szerződés teljesítéséhez
                 (GDPR 6. cikk (1) bekezdés b) pont) és az adózási kötelezettségekhez (6. cikk (1) bekezdés c) pont)
@@ -225,7 +225,7 @@ export default function PrivacyPage() {
 
               <h2>Címzettek</h2>
               <p>
-                Az adatokat csak a szükséges mértékben kapja meg a tárhelyszolgáltató, az e-mail szolgáltató, a Stripe,
+                Az adatokat csak a szükséges mértékben kapja meg a tárhelyszolgáltató, az e-mail-szolgáltató, a Stripe,
                 valamint a rendelést elkészítő nyomda és a szállító. Az EU-n kívülre történő továbbítás megfelelőségi
                 határozat vagy az EU általános szerződési feltételei alapján történik.
               </p>

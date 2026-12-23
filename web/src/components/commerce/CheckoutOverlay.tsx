@@ -10,7 +10,7 @@ type CheckoutOverlayProps = {
 };
 
 export default function CheckoutOverlay({ onClose }: CheckoutOverlayProps) {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const { items, total, removeItem, updateItemQuantity } = useCart();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -114,14 +114,14 @@ export default function CheckoutOverlay({ onClose }: CheckoutOverlayProps) {
                   const response = await fetch("/api/create-checkout", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ items }),
+                    body: JSON.stringify({ items, locale }),
                   });
                   const data = await response.json();
                   if (data.url) {
                     window.location.href = data.url;
                     return;
                   }
-                  setError(data.error || t("checkout.genericError"));
+                  setError(t("checkout.genericError"));
                 } catch (err) {
                   console.error(err);
                   setError(t("checkout.stripeUnavailable"));

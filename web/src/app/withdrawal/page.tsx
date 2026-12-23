@@ -59,8 +59,8 @@ export default function WithdrawalPage() {
               </p>
               <h2>Sérült vagy hibás nyomatok</h2>
               <p>
-                A sérült vagy hibás termékre vonatkozó törvényes jogai változatlanul érvényesek. Kérjük, küldje el a
-                rendelés adatait és fényképeket a(z) {email} címre.
+                A sérült vagy hibás termékre vonatkozó törvényes jogai változatlanul érvényesek. Kérem, küldje el a
+                rendelés adatait és fényképeket a {email} címre.
               </p>
             </>
           ),

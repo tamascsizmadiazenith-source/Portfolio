@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useLanguage } from "@/context/LanguageContext";
@@ -12,19 +12,11 @@ const LANGUAGES: { code: LegalLang; label: string }[] = [
   { code: "hu", label: "Magyar" },
 ];
 
-const subscribe = () => () => {};
-
 export default function LegalPage({ versions }: { versions: Record<LegalLang, { title: string; body: ReactNode }> }) {
   const { locale } = useLanguage();
-  // The site itself has no German locale, so German is picked from the browser.
-  const germanBrowser = useSyncExternalStore(
-    subscribe,
-    () => navigator.language.toLowerCase().startsWith("de"),
-    () => false
-  );
   // A tab choice holds until the site language is switched in the header.
   const [choice, setChoice] = useState<{ lang: LegalLang; locale: string } | null>(null);
-  const lang = choice?.locale === locale ? choice.lang : locale === "hu" ? "hu" : germanBrowser ? "de" : "en";
+  const lang = choice?.locale === locale ? choice.lang : locale;
 
   return (
     <div className="min-h-screen bg-[#0A0C10] text-white">

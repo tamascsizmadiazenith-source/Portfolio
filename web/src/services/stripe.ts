@@ -57,7 +57,7 @@ function buildOrderMetadata(items: CheckoutItem[]) {
   );
 }
 
-export async function createCheckout(items: CheckoutItem[], origin?: string) {
+export async function createCheckout(items: CheckoutItem[], origin?: string, locale: "en" | "de" | "hu" = "en") {
   if (!Array.isArray(items) || items.length === 0) {
     throw new Error("Cannot create checkout without items.");
   }
@@ -69,6 +69,7 @@ export async function createCheckout(items: CheckoutItem[], origin?: string) {
 
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
+    locale,
     success_url: `${baseUrl}/thank-you?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${baseUrl}/?checkout=cancel`,
     ui_mode: "hosted_page",
@@ -81,7 +82,9 @@ export async function createCheckout(items: CheckoutItem[], origin?: string) {
     consent_collection: { terms_of_service: "required" },
     custom_text: {
       terms_of_service_acceptance: {
-        message: `You accept the [Terms and Conditions](${baseUrl}/terms) of purchase. The print cannot be sent back, in case of damage during shipping can be claimed for replacement if proven. Currently we are not shipping to Belarus or Russia due to exports sanctions.`,
+        message: locale === "de"
+          ? `Sie akzeptieren die [Allgemeinen Geschäftsbedingungen](${baseUrl}/terms). Der Druck kann nicht zurückgegeben werden; bei nachgewiesenem Transportschaden haben Sie Anspruch auf Ersatz. Aufgrund von Exportsanktionen liefern wir derzeit nicht nach Belarus und Russland.`
+          : `You accept the [Terms and Conditions](${baseUrl}/terms) of purchase. The print cannot be sent back, in case of damage during shipping can be claimed for replacement if proven. Currently we are not shipping to Belarus or Russia due to exports sanctions.`,
       },
     },
     // Saving a payment method needs a Customer to attach it to.
@@ -92,7 +95,7 @@ export async function createCheckout(items: CheckoutItem[], origin?: string) {
         shipping_rate_data: {
           type: "fixed_amount",
           fixed_amount: { amount: 0, currency: "eur" },
-          display_name: "Free shipping",
+          display_name: locale === "de" ? "Kostenloser Versand" : "Free shipping",
         },
       },
     ],

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { Locale } from "@/context/LanguageContext";
 
 export const itinerary = {
   en: [
@@ -18,7 +19,7 @@ export const itinerary = {
       day: "Day 2",
       title: "Lago di Braies & Mont Elmo",
       text:
-        "A very early departure by car to Lago di Braies in Italy for sunrise, with breakfast (likely takeaway) afterwards. We park at the mountain lift station and ride up towards Mont Elmo, hiking the final 400 m elevation to the summit cross. Along the ridge, the SilianerHütte serves as our lunch or snack stop depending on arrival time. About 200 m further, WWI bunkers offer a perfect urbex/landscape opportunity with the Sexten Dolomites as a backdrop. Dinner at the Silianer Hütte around 6 PM, with a hopeful Milky Way photography session at night. Sleeping in a mattress lager in the hut.",
+        "A very early departure by car to Lago di Braies in Italy for sunrise, with breakfast (likely takeaway) afterwards. We park at the mountain lift station and ride up towards Mont Elmo, hiking the final 400 m elevation to the summit cross. Along the ridge, the Sillianer Hütte serves as our lunch or snack stop depending on arrival time. About 200 m further, WWI bunkers offer a perfect urbex/landscape opportunity with the Sexten Dolomites as a backdrop. Dinner at the Sillianer Hütte around 6 PM, with a hopeful Milky Way photography session at night. Sleeping in a mattress lager in the hut.",
     },
     {
       day: "Day 3",
@@ -32,25 +33,51 @@ export const itinerary = {
       day: "0. nap",
       title: "Érkezés",
       text:
-        "Délutáni érkezés egy Lienz melletti apartmanhoz, dél felé néző hegyi panorámával, amely ideális az opcionális éjszakai tájfotózáshoz. Vacsora, majd eligazítás a túrahétvégéről, a biztonságról és a felszerelésről, valamint a Tejút-fotózás eszközeinek — asztrokövető, ék, poláris kereső — bemutatója.",
+        "Délutáni érkezés egy Lienz melletti apartmanba, dél felé néző hegyi panorámával, amely ideális az opcionális éjszakai tájfotózáshoz. Vacsora, majd eligazítás a túrahétvégéről, a biztonságról és a felszerelésről, valamint a Tejút-fotózás eszközeinek — asztrokövető, ék, póluskereső — bemutatója.",
     },
     {
       day: "1. nap",
       title: "Karlsbader Hütte",
       text:
-        "A reggeli 7 órakor, majd a Dolomiten-Hütte parkolójához hajtunk, ahonnan 5 km-t gyalogolunk 650 m szintemelkedéssel a Karlsbader Hütte-ig — egy könnyű, 2-3 órás útvonal. Ebéd, fotózás és séta a tó körül következik. Ugyanazon az útvonalon ereszkedünk le (1,5-2 óra); a vacsora spontán dől el. Az első éjszakával megegyező helyen alszunk.",
+        "A 7 órai reggeli után a Dolomiten-Hütte parkolójához hajtunk, ahonnan 5 km-t gyalogolunk 650 m szintemelkedéssel a Karlsbader Hüttéig — egy könnyű, 2-3 órás útvonal. Ebéd, fotózás és séta a tó körül következik. Ugyanazon az útvonalon ereszkedünk le (1,5-2 óra); a vacsora spontán dől el. Az első éjszakával megegyező helyen alszunk.",
     },
     {
       day: "2. nap",
       title: "Lago di Braies és Mont Elmo",
       text:
-        "Nagyon korai indulás autóval a Lago di Braies-hez Olaszországban a napkeltéhez, utána reggelivel (valószínűleg elvitelre). A hegyi felvonó állomásánál parkolunk, és felmegyünk a Mont Elmo felé, majd az utolsó 400 méteres szintet gyalogolva érjük el a csúcskeresztet. A gerincen a SilianerHütte szolgál ebéd- vagy uzsonnamegállóként, az érkezési időtől függően. Kb. 200 méterrel arrébb I. világháborús bunkerek kínálnak tökéletes urbex/tájfotó lehetőséget a Sextenwerk-dolomitokkal a háttérben. Vacsora a Silianer Hüttén kb. 18 órakor, este pedig reményeink szerint Tejút-fotózás. Éjszaka matracos szálláson alszunk a menedékházban.",
+        "Nagyon korán indulunk autóval az olaszországi Lago di Braies-hez a napkeltére, utána reggelizünk (valószínűleg elvitelre kért ételt). A hegyi felvonó állomásánál parkolunk, és felmegyünk a Mont Elmo felé, majd az utolsó 400 méteres szintet gyalogolva érjük el a csúcskeresztet. A gerincen a Sillianer Hütte szolgál ebéd- vagy uzsonnamegállóként, az érkezési időtől függően. Kb. 200 méterrel arrébb I. világháborús bunkerek kínálnak tökéletes urbex/tájfotó lehetőséget a Sexteni-Dolomitokkal a háttérben. Vacsora a Sillianer Hüttén kb. 18 órakor, este pedig reményeink szerint Tejút-fotózás. Éjszaka matracos szálláson alszunk a menedékházban.",
     },
     {
       day: "3. nap",
       title: "Ereszkedés és hazaút",
       text:
         "Ugyanazon az úton ereszkedünk le, opcionális közeli megállókkal további fotótémákhoz, a csoport egyetértése szerint. Hazaindulás kb. déli 12 órakor.",
+    },
+  ],
+  de: [
+    {
+      day: "Tag 0",
+      title: "Anreise",
+      text:
+        "Ankunft am Nachmittag in einer Ferienwohnung bei Lienz mit Bergpanorama nach Süden – ideal für erste Nachtaufnahmen, wer mag. Nach dem Abendessen besprechen wir das Wanderwochenende, Sicherheit und Ausrüstung, und ich zeige Ihnen das Werkzeug für die Milchstraßenfotografie: Astro-Nachführung, Polhöhenwiege und Polsucher.",
+    },
+    {
+      day: "Tag 1",
+      title: "Karlsbader Hütte",
+      text:
+        "Nach dem inbegriffenen Frühstück um 7 Uhr fahren wir zum Parkplatz an der Dolomitenhütte und wandern 5 km und 650 Höhenmeter hinauf zur Karlsbader Hütte – ein leichter Weg von 2–3 Stunden. Es folgen Mittagessen, Zeit zum Fotografieren und ein Spaziergang um den See. Der Abstieg führt auf demselben Weg zurück (1,5–2 Stunden); das Abendessen entscheiden wir spontan. Übernachtung wie in der ersten Nacht.",
+    },
+    {
+      day: "Tag 2",
+      title: "Pragser Wildsee & Helm",
+      text:
+        "Sehr früh brechen wir mit dem Auto zum Pragser Wildsee in Italien auf, um den Sonnenaufgang zu erleben, danach gibt es Frühstück (wahrscheinlich zum Mitnehmen). Wir parken an der Talstation, schweben mit der Seilbahn Richtung Helm und steigen die letzten 400 Höhenmeter zum Gipfelkreuz auf. Am Grat wartet die Sillianer Hütte als Mittags- oder Brotzeitrast, je nachdem, wann wir ankommen. Rund 200 Meter weiter liegen Bunker aus dem Ersten Weltkrieg – ein Traum für Lost-Place- und Landschaftsmotive vor der Kulisse der Sextner Dolomiten. Abendessen auf der Sillianer Hütte gegen 18 Uhr und nachts hoffentlich die Milchstraße vor der Linse. Geschlafen wird im Matratzenlager der Hütte.",
+    },
+    {
+      day: "Tag 3",
+      title: "Abstieg & Heimreise",
+      text:
+        "Abstieg auf demselben Weg, mit möglichen Stopps in der Nähe für weitere Motive, wenn die Gruppe Lust hat. Heimfahrt gegen 12 Uhr.",
     },
   ],
 };
@@ -66,12 +93,17 @@ export const difficulty = {
     "650 m szintemelkedés 1 nap alatt fárasztó lehet, de minimálisan aktív életmóddal mindenki számára kezelhető.",
     "Magasság: 2000 m felett fáradtságot, néha légszomjat tapasztalhatsz, de a magassági betegség kockázata elhanyagolható.",
   ],
+  de: [
+    "Wege der Stufen T1–T2, keine besondere Alpinerfahrung nötig, auch für Einsteiger geeignet.",
+    "650 Höhenmeter an einem Tag können müde machen, sind aber mit einem Mindestmaß an Bewegung im Alltag für alle zu schaffen.",
+    "Höhe: Über 2000 m werden Sie Müdigkeit und manchmal etwas Atemnot spüren, das Risiko der Höhenkrankheit ist jedoch verschwindend gering.",
+  ],
 };
 
 export const costs = {
   en: [
     { label: "Apartment, 2 nights with breakfast", value: "xy Euro" },
-    { label: "Silianer Hütte, 1 night with half board", value: "xy Euro" },
+    { label: "Sillianer Hütte, 1 night with half board", value: "xy Euro" },
     { label: "Cable car to Mont Elmo", value: "xy Euro" },
     {
       label: "Tour leading",
@@ -86,7 +118,7 @@ export const costs = {
   ],
   hu: [
     { label: "Apartman, 2 éjszaka reggelivel", value: "xy euró" },
-    { label: "Silianer Hütte, 1 éjszaka félpanzióval", value: "xy euró" },
+    { label: "Sillianer Hütte, 1 éjszaka félpanzióval", value: "xy euró" },
     { label: "Felvonó a Mont Elmóra", value: "xy euró" },
     {
       label: "Túravezetés",
@@ -97,6 +129,21 @@ export const costs = {
       label: "Tejút workshop (jó idő esetén)",
       value: "40 euró",
       note: "Ingyenes a Képolvasók Fotóklub azon tagjainak, akik legkésőbb tavaly csatlakoztak",
+    },
+  ],
+  de: [
+    { label: "Ferienwohnung, 2 Nächte mit Frühstück", value: "xy Euro" },
+    { label: "Sillianer Hütte, 1 Nacht mit Halbpension", value: "xy Euro" },
+    { label: "Seilbahn auf den Helm", value: "xy Euro" },
+    {
+      label: "Tourenleitung",
+      value: "60 Euro",
+      note: "Kostenlos für Mitglieder des Fotoclubs Képolvasók, die spätestens im vergangenen Jahr beigetreten sind",
+    },
+    {
+      label: "Milchstraßen-Workshop (bei gutem Wetter)",
+      value: "40 Euro",
+      note: "Kostenlos für Mitglieder des Fotoclubs Képolvasók, die spätestens im vergangenen Jahr beigetreten sind",
     },
   ],
 };
@@ -110,33 +157,38 @@ export type ToBringSection = {
   note?: ReactNode;
 };
 
-function decathlonLink(hu: boolean) {
+const decathlonText = {
+  en: {
+    intro: "Any Decathlon hiking shoe is fine, just don't choose the cheapest models, as their soles can be dangerously slippery on wet ground. For example:",
+    product: "QUECHUA Men's Mid-Cut Waterproof Hiking Boots – MH100",
+  },
+  de: {
+    intro: "Jeder Wanderschuh von Decathlon passt, nehmen Sie nur nicht die billigsten Modelle – ihre Sohlen können auf nassem Boden gefährlich rutschig sein. Zum Beispiel:",
+    product: "QUECHUA Herren-Wanderschuhe, halbhoch und wasserdicht – MH100",
+  },
+  hu: {
+    intro: "Bármelyik Decathlon túrabakancs megfelelő, csak ne a legolcsóbb modelleket válaszd, mert a talpuk veszélyesen csúszós lehet nedves talajon. Például:",
+    product: "QUECHUA férfi vízálló, magas szárú túrabakancs – MH100",
+  },
+};
+
+function decathlonLink(locale: Locale) {
   return (
     <>
-      {hu ? (
-        <>
-          Bármelyik Decathlon túrabakancs megfelelő, csak ne a legolcsóbb modelleket válaszd,
-          mert a talpuk veszélyesen csúszós lehet nedves talajon. Például:{" "}
-        </>
-      ) : (
-        <>
-          Any Decathlon hiking shoe is fine, just don&apos;t choose the cheapest models, as
-          their soles can be dangerously slippery on wet ground. For example:{" "}
-        </>
-      )}
+      {decathlonText[locale].intro}{" "}
       <a
         href="https://www.decathlon.hu/p/ferfi-turabakancs-vizhatlan-mh100/_/R-p-342591?mc=8795990"
         target="_blank"
         rel="noopener noreferrer"
         className="text-[#D4AF37] hover:underline"
       >
-        {hu ? "QUECHUA férfi vízálló, magas szárú túrabakancs – MH100" : "QUECHUA Men's Mid-Cut Waterproof Hiking Boots – MH100"}
+        {decathlonText[locale].product}
       </a>
     </>
   );
 }
 
-export const whatToBring: { en: ToBringSection[]; hu: ToBringSection[] } = {
+export const whatToBring: Record<Locale, ToBringSection[]> = {
   en: [
     {
       title: "Backpack",
@@ -191,7 +243,7 @@ export const whatToBring: { en: ToBringSection[]; hu: ToBringSection[] } = {
           sub: [
             "Recommended types: Trekking boots, hiking shoes, hiking boots, approach shoes",
             "Recommended categories: A/B, B, B/C (standard A-category shoes may not be robust enough; C and D categories are designed for mountaineering)",
-            decathlonLink(false),
+            decathlonLink("en"),
             "Gore-Tex is advantageous for waterproofing and breathability, but belongs to the more expensive category",
             "Models with Vibram soles are among the best, but again, they tend to be more expensive",
             "If you don't plan to hike regularly, there is no need to spend a fortune on footwear",
@@ -261,24 +313,24 @@ export const whatToBring: { en: ToBringSection[]; hu: ToBringSection[] } = {
       title: "Fotós felszerelés",
       items: [
         "Kameratáska vagy párnázott kamerabetét (a fényképezőgép hordozásához/védelméhez a hátizsákban)",
-        "Fényképezőgép – bármilyen gép megfelel, amíg teljes manuális vezérléssel rendelkezik és RAW-ban fotóz.",
+        "Fényképezőgép – bármilyen gép megfelel, ha teljes manuális vezérléssel rendelkezik és RAW-ban fotóz.",
         {
           text: "Objektívek",
           sub: [
-            "Legalább 24mm-es (APS-C: 16mm) nagylátószögű objektív",
-            "Kb. 70–200mm-t (APS-C: 45–140mm) lefedő objektív",
-            "Opcionális: 28–50mm-es (APS-C: 18–35mm) normál/közepes fókusztávolság – remek panorámaszakaszok fotózásához",
-            "Opcionális: 14–24mm-es (APS-C: 9–16mm) objektív kb. f/1,4–2,8 rekesznyílással asztrofotózáshoz",
+            "Legalább 24 mm-es (APS-C: 16 mm) nagylátószögű objektív",
+            "Kb. 70–200 mm-t (APS-C: 45–140 mm) lefedő objektív",
+            "Opcionális: 28–50 mm-es (APS-C: 18–35 mm) normál/közepes fókusztávolság – remek panorámaszakaszok fotózásához",
+            "Opcionális: 14–24 mm-es (APS-C: 9–16 mm) objektív kb. f/1,4–2,8 rekesznyílással asztrofotózáshoz",
           ],
         },
-        "SD kártyák (hozz tartalékot)",
+        "SD-kártyák (hozz tartalékot)",
         "Akkumulátorok (hozz tartalék akkumulátorokat)",
-        "Állvány (van 2–3 kisebb/nagyobb állványom kölcsönözhető)",
-        "CPL szűrő (cirkuláris polarizációs szűrő)",
+        "Állvány (2–3 kisebb-nagyobb állványt tudok kölcsönadni)",
+        "CPL-szűrő (cirkuláris polarizációs szűrő)",
         "Esővédő a kamerához (pl. Peak Design Shell)",
         "Mikroszálas kendő (por és eső letörléséhez)",
         "Távkioldó – különösen hasznos a precíz Tejút-fotózáshoz",
-        "Drón: szívesen látjuk, ha hozol egyet – kérlek olvasd el a részleteket az oldal alján!",
+        "Drón: szívesen látom, ha hozol egyet – kérlek, olvasd el a részleteket az oldal alján!",
       ],
     },
     {
@@ -303,10 +355,10 @@ export const whatToBring: { en: ToBringSection[]; hu: ToBringSection[] } = {
           sub: [
             "Ajánlott típusok: Trekkingbakancs, túracipő, hegymászóbakancs, approach cipő",
             "Ajánlott kategóriák: A/B, B, B/C (a standard A-kategóriás cipők nem biztos, hogy elég strapabíróak; a C és D kategória hegymászásra tervezett)",
-            decathlonLink(true),
+            decathlonLink("hu"),
             "A Gore-Tex előnyös vízállóság és lélegzőképesség szempontjából, de a drágább kategóriába tartozik",
-            "A Vibram talpas modellek a legjobbak közé tartoznak, de ismét, hajlamosak drágábbak lenni",
-            "Ha nem tervezel rendszeresen túrázni, nem kell vagyonokat költened lábbelire",
+            "A Vibram talpas modellek a legjobbak közé tartoznak, de ezek is általában drágábbak",
+            "Ha nem tervezel rendszeresen túrázni, nem kell vagyont költened lábbelire",
             "Válassz ½–1 számmal nagyobbat, mint a szokásos utcai cipőméreted, mivel a lábad hosszú gyaloglás közben megduzzad.",
           ],
         },
@@ -324,7 +376,7 @@ export const whatToBring: { en: ToBringSection[]; hu: ToBringSection[] } = {
     {
       title: "Egyéb felszerelés",
       items: [
-        "Túrabot (legalább 1 db ajánlott; tudok kölcsönözni 2–3 párat)",
+        "Túrabot (legalább 1 db ajánlott; tudok kölcsönadni 2–3 párat)",
         {
           text: "Hálózsákbetét: kötelező a menedékházban alváshoz (mikroszálas vagy selyem; kicsi és könnyű)",
           note: "Nagy hálózsákra nincs szükség.",
@@ -358,7 +410,119 @@ export const whatToBring: { en: ToBringSection[]; hu: ToBringSection[] } = {
         },
       ],
       note:
-        "Mindig van nálam elsősegélycsomag; reméljük nem lesz rá szükség, de jobb, ha készen állunk. Izomgörcsökre instant magnéziumot is tartok.",
+        "Mindig van nálam elsősegélycsomag; remélem, nem lesz rá szükség, de jobb felkészülni. Izomgörcsökre instant magnéziumot is tartok.",
+    },
+  ],
+  de: [
+    {
+      title: "Rucksack",
+      items: [
+        "28–32 l, wenn Sie eine separate Kameratasche haben (Hüft- oder Colttasche)",
+        "35–45 l, wenn die Kamera ihren eigenen Platz im Rucksack braucht (z. B. mit Kameraeinsatz)",
+      ],
+    },
+    {
+      title: "Fotoausrüstung",
+      items: [
+        "Kameratasche oder gepolsterter Kameraeinsatz (um die Kamera im Rucksack zu tragen und zu schützen)",
+        "Kamera – jede ist willkommen, sofern sie sich vollständig manuell steuern lässt und in RAW fotografiert.",
+        {
+          text: "Objektive",
+          sub: [
+            "Weitwinkel ab mindestens 24 mm (APS-C: 16 mm)",
+            "Ein Objektiv, das etwa 70–200 mm abdeckt (APS-C: 45–140 mm)",
+            "Optional: Normalbrennweite 28–50 mm (APS-C: 18–35 mm) – wunderbar für Panorama-Einzelbilder",
+            "Optional: 14–24 mm (APS-C: 9–16 mm) mit etwa f/1,4–2,8 für die Astrofotografie",
+          ],
+        },
+        "SD-Karten (mit Ersatzkarte)",
+        "Akkus (mit Ersatz)",
+        "Stativ (ich kann 2–3 kleinere und größere Stative verleihen)",
+        "CPL-Filter (zirkularer Polfilter)",
+        "Regenschutz für die Kamera (z. B. Peak Design Shell)",
+        "Mikrofasertuch (gegen Staub und Regentropfen)",
+        "Fernauslöser – besonders hilfreich für präzise Milchstraßenaufnahmen",
+        "Drohne: Sie dürfen gern eine mitbringen – bitte lesen Sie die Details unten auf der Seite!",
+      ],
+    },
+    {
+      title: "Kleidung",
+      intro:
+        "Im Tal kann es tagsüber 24–28 °C warm werden, in den Bergen fällt das Thermometer nachts auf bis zu 3–5 °C. Das Zwiebelprinzip ist Pflicht!",
+      items: [
+        "Basisschichten (Mikrofaser oder Merino, 2–3 Garnituren; eine Ersatzgarnitur gehört immer in den Rucksack)",
+        "Fleecejacke oder -pullover (2 Stück; pro Wanderung reicht eines)",
+        "Hosen (2 Stück, am besten schnelltrocknend)",
+        "Isolationsjacke (Daunen- oder Kunstfaserjacke – für die Nachtfotografie oder als Ersatz für ein nasses Fleece)",
+        "Regenjacke oder Poncho (ein Poncho ist weniger praktisch, aber extra für diese Tour müssen Sie keine neue Jacke kaufen)",
+        "Warme Mütze (eine dünne genügt für kühle Abende; auch die Kapuze Ihrer Isolationsjacke tut es)",
+        "Kappe oder Sonnenhut (UV-Schutz – beugt dem Sonnenstich vor)",
+        "Schal oder Halstuch (am besten ein Schlauchtuch, z. B. von Buff oder Decathlon)",
+        {
+          text: "Socken (3–4 Paar, möglichst mit mindestens 30 % Merino)",
+          note: "Ein Ersatzpaar gehört immer in den Rucksack – gegen kalte Füße und Blasen.",
+        },
+        {
+          text: "Wanderschuhe oder -stiefel (wasserdicht; knöchelhoch ist empfehlenswert, niedrige Schuhe gehen aber auch, wenn Sie sich darin wohler fühlen)",
+          sub: [
+            "Geeignete Typen: Trekkingstiefel, Wanderschuhe, Wanderstiefel, Zustiegsschuhe",
+            "Empfohlene Kategorien: A/B, B, B/C (reine A-Schuhe sind womöglich nicht robust genug; C und D sind fürs Bergsteigen gemacht)",
+            decathlonLink("de"),
+            "Gore-Tex ist bei Wasserdichtigkeit und Atmungsaktivität von Vorteil, hat aber seinen Preis",
+            "Modelle mit Vibram-Sohle gehören zu den besten, sind allerdings ebenfalls meist teurer",
+            "Wenn Sie nicht regelmäßig wandern wollen, müssen Sie für Schuhe kein Vermögen ausgeben",
+            "Nehmen Sie sie ½ bis 1 Größe größer als Ihre Straßenschuhe, denn auf langen Wegen schwellen die Füße an.",
+          ],
+        },
+      ],
+      note:
+        "Sie müssen nicht alles auf einmal schleppen. Am Auto gibt es immer wieder Gelegenheit, umzupacken.",
+    },
+    {
+      title: "Essen & Trinken",
+      items: [
+        "Trinkflasche oder Trinkblase: 1,5–2 Liter",
+        "Proviant: Energie- und Proteinriegel, Kerne, Nüsse, Trocken- oder frisches Obst usw.",
+      ],
+    },
+    {
+      title: "Weitere Ausrüstung",
+      items: [
+        "Wanderstöcke (mindestens einer ist empfehlenswert; ich kann 2–3 Paar verleihen)",
+        {
+          text: "Hüttenschlafsack: Pflicht für die Nacht auf der Hütte (Mikrofaser oder Seide; klein und leicht)",
+          note: "Ein großer Schlafsack ist nicht nötig.",
+        },
+        "Drybag oder Kompressionssack, um Kleidung klein zu packen und vor Regen zu schützen (z. B. ein Forclaz-Modell mit 12–20 l von Decathlon; günstiger tut es auch eine einfache Plastiktüte)",
+        "Sonnencreme (LSF 50/50+)",
+        "Lippenpflege (bei Wind Gold wert)",
+        "Ohrstöpsel zum Schlafen",
+        "Schlafmaske",
+        "Powerbank und/oder Handyladegerät",
+      ],
+    },
+    {
+      title: "Hygiene",
+      items: [
+        "Persönliche Waschsachen",
+        "Zahnbürste und Zahnpasta",
+        "Duschgel",
+        "Kleines Mikrofaserhandtuch (etwa 60–120 cm lang)",
+      ],
+    },
+    {
+      title: "Medikamente",
+      items: [
+        "Muskel- und Schmerzgel – z. B. mit Diclofenac",
+        "Pflaster und/oder Blasenpflaster",
+        "Kniebandage – falls Sie Probleme mit den Knien kennen",
+        {
+          text: "Ein Medikament auf Diamox-Basis (Acetazolamid), falls jemand die Höhenkrankheit fürchtet",
+          note: "Leider kann ich das nicht stellen, denn in Deutschland ist es selbst mit Rezept schwer zu bekommen.",
+        },
+      ],
+      note:
+        "Ein Erste-Hilfe-Set habe ich immer dabei; hoffentlich brauchen wir es nicht, aber sicher ist sicher. Gegen Muskelkrämpfe habe ich außerdem Magnesium zum Direktverzehr.",
     },
   ],
 };

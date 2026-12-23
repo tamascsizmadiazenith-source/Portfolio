@@ -133,7 +133,7 @@ export default function TermsPage() {
               <p>
                 A nyomatok megrendelésre készülnek, ezért nem küldhetők vissza, lásd az{" "}
                 <Link href="/withdrawal">elállási tájékoztatót</Link>. Ha a nyomat sérülten érkezik, lehetőleg 14 napon
-                belül küldje el a nyomatról és a csomagolásról készült fényképeket a(z) {email} címre, hogy pótolni
+                belül küldje el a nyomatról és a csomagolásról készült fényképeket a {email} címre, hogy pótolni
                 tudjam. Ez nem érinti a törvényes szavatossági jogait.
               </p>
               <h2>Szerzői jog</h2>
