@@ -1,50 +1,60 @@
 # Stripe Integration — Status
 
-This project already has a working Stripe Checkout integration (Scenario A: existing
-Checkout Session call found and updated in place). See [src/services/stripe.ts](src/services/stripe.ts).
+Stripe Checkout is set up in [src/services/stripe.ts](src/services/stripe.ts).
 
 ## Values to Replace
 
-None. The `mode`, `success_url`, `cancel_url`, and `line_items` parameters already use
-real, non-placeholder values (dynamic `price_data` built from the cart, and real
-success/cancel URLs derived from the request origin / `NEXT_PUBLIC_SITE_URL`).
+No Stripe placeholders. The legal pages do have placeholders in [src/lib/business.ts](src/lib/business.ts).
 
 ## Configured Parameters
-
-These parameters were set from the Checkout Studio field intents in
-[src/services/stripe.ts](src/services/stripe.ts):
 
 | Parameter | Value |
 |-----------|-------|
 | ui_mode | hosted_page |
-| billing_address_collection | auto |
+| billing_address_collection | required |
 | phone_number_collection | `{ enabled: false }` |
 | automatic_tax | `{ enabled: false }` |
 | allow_promotion_codes | true |
 | submit_type | auto |
+| tax_id_collection | `{ enabled: true, required: "if_supported" }` |
+| consent_collection | `{ terms_of_service: "required" }` |
+| custom_text | terms of service message, with a link to `/terms` |
 | name_collection | `{ individual: { enabled: true, optional: true } }` |
+| saved_payment_method_options | `{ payment_method_save: "enabled" }` |
 | integration_identifier | hosted_mobile_app_0001 |
-| origin_context | mobile_app |
-| shipping_address_collection | ~200 allowed countries (see `SHIPPING_ALLOWED_COUNTRIES` in `src/services/stripe.ts`) |
+| origin_context | web |
+| shipping_address_collection | allowed countries, without RU and BY |
 
-**Not applied:** `payment_method_collection` was specified as `"always"`, but per the
-integration rules it only applies when `mode` is `"subscription"`. This site's checkout
-uses `mode: "payment"` (one-time print purchases), so it was intentionally omitted.
+Differences from Checkout Studio (change them there too):
 
-**Please double-check `origin_context: "mobile_app"`.** This site is a standard web
-storefront (Next.js), not a mobile app — Stripe's valid values here are `"mobile_app"`
-or `"web"`. It was applied as specified in the Checkout Studio configuration, but if
-that was set up with an assumption of a native mobile app, it should likely be `"web"`
-instead (this affects which Checkout optimizations Stripe applies).
+- `origin_context` is `web`, not `mobile_app`.
+- `RU` and `BY` are removed from the shipping countries.
+- `payment_method_collection` is omitted: it only applies to subscriptions.
+- Added outside Studio: `customer_creation: "always"`, a free shipping option and `tax_behavior: "inclusive"` on each price.
 
-## Setup and next steps
+## Before going live
 
-- Stripe keys are already configured in `.env.local` (`NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`,
-  `STRIPE_SECRET_KEY`), and the `stripe` SDK (`^22.3.0`) is already a dependency.
-- No webhook endpoint exists yet. If you need to react to completed payments server-side
-  (e.g. order fulfillment/notifications beyond Stripe's own emails), add a
-  `/api/webhook` route using `stripe.webhooks.constructEvent` and a
-  `STRIPE_WEBHOOK_SECRET` env var.
-- Test with Stripe's test cards in test mode, e.g. `4242 4242 4242 4242` (any future
-  expiry, any CVC, any ZIP).
-- Resources: https://support.stripe.com and https://docs.stripe.com/mcp
+- [ ] Run `npm run build` in `web/`.
+- [ ] Fill in the bracketed values in [src/lib/business.ts](src/lib/business.ts).
+- [ ] Have the imprint, privacy, terms and withdrawal pages checked by a lawyer.
+- [ ] Stripe Dashboard, Settings, Public details: set the terms of service URL to `https://<your-domain>/terms`. Checkout needs it.
+- [ ] Decide on VAT with a tax advisor. `automatic_tax` is off, so Stripe does not calculate or itemise VAT.
+- [ ] Turn on customer receipts and your own payment notifications in the Dashboard.
+- [ ] Make a test purchase with card `4242 4242 4242 4242` (any future date and CVC).
+- [ ] Set `STRIPE_SECRET_KEY` (live key) and `NEXT_PUBLIC_SITE_URL` on the hosting server.
+
+## How it works
+
+The browser posts the cart to `/api/create-checkout`. The server takes prices from [src/lib/print-pricing.ts](src/lib/print-pricing.ts). Each item's crop settings appear in the checkout line description and in the payment metadata (`item_1`, `item_2`, ...). After payment, Stripe returns the customer to `/thank-you`.
+
+## Order alert email
+
+After a paid order, Stripe calls [src/app/api/stripe-webhook/route.ts](src/app/api/stripe-webhook/route.ts), which emails the order to `tamas@csizmadia.net` (or `ALERT_TO`). It needs setting up once:
+
+1. Stripe Dashboard, Developers, Webhooks: add the endpoint `https://<your-domain>/api/stripe-webhook` with the events `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
+2. Copy its signing secret (`whsec_...`) to `STRIPE_WEBHOOK_SECRET` on the hosting server.
+3. Set `SMTP_HOST`, `SMTP_PORT` (587 or 465), `SMTP_USER` and `SMTP_PASS` from your mail provider. These also make the contact and newsletter forms work. `SENDGRID_API_KEY` with a verified `SMTP_FROM` works instead.
+
+If the email cannot be sent, the endpoint returns an error and Stripe retries. Test and live mode need separate endpoints and secrets.
+
+Resources: https://support.stripe.com and https://docs.stripe.com/mcp

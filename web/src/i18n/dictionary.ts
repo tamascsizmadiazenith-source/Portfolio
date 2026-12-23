@@ -14,6 +14,10 @@ const dictionary = {
     },
     footer: {
       rights: "© Tamás Csizmadia. All rights reserved 2026",
+      imprint: "Imprint",
+      privacy: "Privacy",
+      terms: "Terms",
+      withdrawal: "Withdrawal",
     },
     hero: {
       badge: "Fine Art Landscape & Nightscape",
@@ -86,6 +90,9 @@ const dictionary = {
       remove: "Remove",
       orderTotal: "Order total",
       checkoutButton: "Checkout with Stripe",
+      priceNote: "Incl. VAT, free shipping",
+      terms: "Terms and Conditions",
+      crop: { cover: "Cropped to fill", contain: "Whole image", rotated: "rotated" },
       preparingCheckout: "Preparing checkout…",
       genericError: "Unable to create checkout. Please try again.",
       stripeUnavailable: "Stripe checkout is currently unavailable. Please try again later.",
@@ -123,6 +130,10 @@ const dictionary = {
     },
     footer: {
       rights: "© Csizmadia Tamás. Minden jog fenntartva 2026",
+      imprint: "Impresszum",
+      privacy: "Adatvédelem",
+      terms: "ÁSZF",
+      withdrawal: "Elállás",
     },
     hero: {
       badge: "Fine Art Tájkép és Éjszakai Fotózás",
@@ -195,6 +206,9 @@ const dictionary = {
       remove: "Eltávolítás",
       orderTotal: "Rendelés összesen",
       checkoutButton: "Fizetés Stripe-pal",
+      priceNote: "ÁFÁ-val, ingyenes szállítás",
+      terms: "Általános szerződési feltételek",
+      crop: { cover: "Kivágva, kitöltve", contain: "Teljes kép", rotated: "elforgatva" },
       preparingCheckout: "Fizetés előkészítése…",
       genericError: "A fizetés nem hozható létre. Kérlek próbáld újra.",
       stripeUnavailable: "A Stripe fizetés jelenleg nem elérhető. Kérlek próbáld újra később.",

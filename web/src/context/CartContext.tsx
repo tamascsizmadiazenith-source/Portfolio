@@ -1,12 +1,13 @@
 "use client";
 
 import { createContext, useContext, useMemo } from "react";
-import { useShopifyCart, CartState } from "@/hooks/use-shopify-cart";
+import { useShopifyCart, CartState, type ShopifyCartItem } from "@/hooks/use-shopify-cart";
 
 type CartContextValue = CartState & {
-  addItem: (item: { id: string; title: string; artworkId: string; category: string; media: string; size: string; quantity: number; price: number }) => void;
+  addItem: (item: ShopifyCartItem) => void;
   removeItem: (id: string) => void;
   updateItemQuantity: (id: string, quantity: number) => void;
+  clearCart: () => void;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);

@@ -3,8 +3,6 @@
 import * as React from "react";
 import Image from "next/image";
 import AcquisitionOverlay from "@/components/commerce/AcquisitionOverlay";
-import CartIndicator from "@/components/commerce/CartIndicator";
-import CheckoutOverlay from "@/components/commerce/CheckoutOverlay";
 import { useTranslation } from "@/i18n/dictionary";
 import type { PhotoItem } from "@/data/gallery-photos";
 
@@ -16,7 +14,6 @@ export default function PhotoGrid({ photos }: PhotoGridProps) {
   const { t } = useTranslation();
   const [activePhoto, setActivePhoto] = React.useState<PhotoItem | null>(null);
   const [acquireOpen, setAcquireOpen] = React.useState(false);
-  const [checkoutOpen, setCheckoutOpen] = React.useState(false);
   const [lightboxPhoto, setLightboxPhoto] = React.useState<PhotoItem | null>(null);
   const [lightboxLoading, setLightboxLoading] = React.useState(false);
   const [lightboxError, setLightboxError] = React.useState(false);
@@ -34,8 +31,6 @@ export default function PhotoGrid({ photos }: PhotoGridProps) {
 
   return (
     <>
-      <CartIndicator onOpen={() => setCheckoutOpen(true)} />
-
       <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
         {photos.map((photo) => (
           <article
@@ -172,8 +167,6 @@ export default function PhotoGrid({ photos }: PhotoGridProps) {
           </div>
         </div>
       )}
-
-      {checkoutOpen && <CheckoutOverlay onClose={() => setCheckoutOpen(false)} />}
     </>
   );
 }

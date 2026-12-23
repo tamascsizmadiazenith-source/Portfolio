@@ -11,15 +11,19 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   }
 
-  const { email } = (body ?? {}) as Record<string, unknown>;
+  const { email, consent } = (body ?? {}) as Record<string, unknown>;
 
   if (typeof email !== "string" || !EMAIL_RE.test(email.trim())) {
     return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
   }
 
+  if (consent !== true) {
+    return NextResponse.json({ error: "Please agree to receive the newsletter." }, { status: 400 });
+  }
+
   const sent = await sendMail({
     subject: "New newsletter subscription",
-    text: `New newsletter subscriber: ${email}`,
+    text: `New newsletter subscriber: ${email}\nConsent given: ${new Date().toISOString()}`,
     replyTo: email,
   });
 

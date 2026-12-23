@@ -17,6 +17,10 @@ export const sizeGuideImages: SizeGuideImage[] = [
     "label": "40 x 30 cm"
   },
   {
+    "image": "/photos-web/walls/examples/example_40x50.jpg",
+    "label": "40 x 50 cm"
+  },
+  {
     "image": "/photos-web/walls/examples/example_40x60.png",
     "label": "40 x 60 cm"
   },
@@ -27,6 +31,10 @@ export const sizeGuideImages: SizeGuideImage[] = [
   {
     "image": "/photos-web/walls/examples/example_45x60.png",
     "label": "45 x 60 cm"
+  },
+  {
+    "image": "/photos-web/walls/examples/example_50x40.jpg",
+    "label": "50 x 40 cm"
   },
   {
     "image": "/photos-web/walls/examples/example_50x75.png",
@@ -59,6 +67,10 @@ export const sizeGuideImages: SizeGuideImage[] = [
   {
     "image": "/photos-web/walls/examples/example_75x50.jpg",
     "label": "75 x 50 cm"
+  },
+  {
+    "image": "/photos-web/walls/examples/example_80x45.jpg",
+    "label": "80 x 45 cm"
   },
   {
     "image": "/photos-web/walls/examples/example_80x60.png",

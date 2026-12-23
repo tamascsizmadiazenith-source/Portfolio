@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useLanguage } from "@/context/LanguageContext";
@@ -13,6 +14,7 @@ export default function ContactPage() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterStatus, setNewsletterStatus] = useState<Status>("idle");
   const [newsletterError, setNewsletterError] = useState("");
+  const [consent, setConsent] = useState(false);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -31,12 +33,13 @@ export default function ContactPage() {
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: newsletterEmail }),
+        body: JSON.stringify({ email: newsletterEmail, consent }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || somethingWrong);
       setNewsletterStatus("success");
       setNewsletterEmail("");
+      setConsent(false);
     } catch (err) {
       setNewsletterStatus("error");
       setNewsletterError(err instanceof Error ? err.message : somethingWrong);
@@ -87,7 +90,7 @@ export default function ContactPage() {
                 ? "Iratkozz fel a workshopokról szóló hírekért, valamint az új nyomatgyűjtemények frissítéseiért. Minden e-mail címet bizalmasan kezelünk, harmadik félnek soha nem adjuk tovább."
                 : "Subscribe for news on workshops as well as updates on new print collections. All email addresses will be kept private and never passed onto third parties."}
             </p>
-            <form onSubmit={handleNewsletterSubmit} className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <form onSubmit={handleNewsletterSubmit} className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <input
                 type="email"
                 required
@@ -103,6 +106,23 @@ export default function ContactPage() {
               >
                 {newsletterStatus === "loading" ? (hu ? "Küldés…" : "Sending…") : (hu ? "Feliratkozás" : "Subscribe")}
               </button>
+              <label className="flex w-full items-start gap-3 text-xs leading-5 text-white/60">
+                <input
+                  type="checkbox"
+                  required
+                  checked={consent}
+                  onChange={(e) => setConsent(e.target.checked)}
+                  className="mt-1 accent-[#D4AF37]"
+                />
+                <span>
+                  {hu
+                    ? "Hozzájárulok, hogy e-mailben hírlevelet kapjak. A hozzájárulásomat bármikor visszavonhatom. "
+                    : "I agree to receive the newsletter by email. I can withdraw this consent at any time. "}
+                  <Link href="/privacy" className="text-[#D4AF37] hover:underline">
+                    {hu ? "Adatkezelési tájékoztató" : "Privacy policy"}
+                  </Link>
+                </span>
+              </label>
             </form>
             {newsletterStatus === "success" && (
               <p className="mt-3 text-sm text-[#D4AF37]">{hu ? "Köszönjük a feliratkozást!" : "Thanks for subscribing!"}</p>
@@ -178,6 +198,14 @@ export default function ContactPage() {
               >
                 {contactStatus === "loading" ? (hu ? "Küldés…" : "Sending…") : (hu ? "Küldés" : "Submit")}
               </button>
+              <p className="text-xs leading-5 text-white/60">
+                {hu
+                  ? "Az adataidat az üzeneted megválaszolásához használom. "
+                  : "Your details are used to answer your message. "}
+                <Link href="/privacy" className="text-[#D4AF37] hover:underline">
+                  {hu ? "Adatkezelési tájékoztató" : "Privacy policy"}
+                </Link>
+              </p>
             </form>
             {contactStatus === "success" && (
               <p className="mt-3 text-sm text-[#D4AF37]">{hu ? "Köszönjük — az üzeneted elküldve!" : "Thanks — your message has been sent!"}</p>

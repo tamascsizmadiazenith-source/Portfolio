@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useCart } from "@/context/CartContext";
 import { useTranslation } from "@/i18n/dictionary";
 import { sizeGuideImages } from "@/data/size-guide-images";
+import { getSizeOptions, isWideRatio, type PrintMedia } from "@/lib/print-pricing";
 
 type AcquisitionOverlayProps = {
   photo: {
@@ -19,51 +20,7 @@ type AcquisitionOverlayProps = {
   onClose: () => void;
 };
 
-type SizeOption = {
-  label: string;
-  price?: number;
-};
-
-const mediaOptions = ["Paper", "Canvas"];
-const paperLandscapeOptions: SizeOption[] = [
-  { label: "50 x 40 cm", price: 200 },
-  { label: "60 x 40 cm", price: 240 },
-  { label: "60 x 45 cm", price: 250 },
-  { label: "75 x 50 cm", price: 280 },
-  { label: "80 x 60 cm", price: 350 },
-  { label: "90 x 60 cm", price: 420 },
-];
-const canvasLandscapeOptions: SizeOption[] = [
-  { label: "50 x 40 cm", price: 180 },
-  { label: "60 x 40 cm", price: 220 },
-  { label: "60 x 45 cm", price: 230 },
-  { label: "75 x 50 cm", price: 260 },
-  { label: "80 x 60 cm", price: 300 },
-  { label: "90 x 60 cm", price: 350 },
-];
-
-function rotateSizeLabel(option: string) {
-  const match = option.match(/(\d+)\s*x\s*(\d+)\s*cm/);
-  if (!match) return option;
-  return `${match[2]} x ${match[1]} cm`;
-}
-
-const canvasPortraitOptions: SizeOption[] = canvasLandscapeOptions.map(({ label, price }) => ({
-  label: rotateSizeLabel(label),
-  price,
-}));
-const paperPortraitOptions: SizeOption[] = paperLandscapeOptions.map(({ label, price }) => ({
-  label: rotateSizeLabel(label),
-  price,
-}));
-const panoramaSizeOptions: SizeOption[] = [
-  { label: "60 x 30 cm" },
-  { label: "65 x 24 cm" },
-  { label: "81 x 30 cm" },
-  { label: "90 x 30 cm" },
-  { label: "108 x 40 cm" },
-  { label: "120 x 40 cm" },
-];
+const mediaOptions: PrintMedia[] = ["Paper", "Canvas"];
 
 function getSizeRatio(option: string) {
   const match = option.match(/(\d+)\s*x\s*(\d+)\s*cm/);
@@ -73,8 +30,8 @@ function getSizeRatio(option: string) {
 
 export default function AcquisitionOverlay({ photo, onClose }: AcquisitionOverlayProps) {
   const { t } = useTranslation();
-  const [media, setMedia] = useState(mediaOptions[0]);
-  const [size, setSize] = useState(paperLandscapeOptions[1].label);
+  const [media, setMedia] = useState<PrintMedia>(mediaOptions[0]);
+  const [size, setSize] = useState(() => getSizeOptions("Paper", photo.orientation ?? "horizontal")[1].label);
   const [showSizeGuide, setShowSizeGuide] = useState(false);
   const [sizeGuideIndex, setSizeGuideIndex] = useState(0);
   const { addItem } = useCart();
@@ -92,8 +49,9 @@ export default function AcquisitionOverlay({ photo, onClose }: AcquisitionOverla
   }, [showSizeGuide]);
 
   const handleAcquire = () => {
+    const crop = { fit: fitMode, x: Math.round(pos.x), y: Math.round(pos.y), rotation };
     addItem({
-      id: `${photo.id}-${media}-${size}`,
+      id: `${photo.id}-${media}-${size}-${Object.values(crop).join("-")}`,
       title: photo.title,
       artworkId: photo.id,
       category: photo.category,
@@ -101,6 +59,7 @@ export default function AcquisitionOverlay({ photo, onClose }: AcquisitionOverla
       size,
       quantity: 1,
       price,
+      crop,
     });
     onClose();
   };
@@ -129,34 +88,12 @@ export default function AcquisitionOverlay({ photo, onClose }: AcquisitionOverla
     img.onload = () => setNatural({ w: img.naturalWidth, h: img.naturalHeight });
   }, [photo.image]);
 
-  const isPortraitPhoto = useMemo(() => {
-    if (!natural) return false;
-    return natural.h > natural.w;
-  }, [natural]);
-
-  const isPanorama = photo.orientation === "panorama";
-
-  const sizeOptions = useMemo<SizeOption[]>(() => {
-    if (isPanorama) return panoramaSizeOptions;
-
-    if (media === "Canvas") {
-      return isPortraitPhoto ? canvasPortraitOptions : canvasLandscapeOptions;
-    }
-
-    return isPortraitPhoto ? paperPortraitOptions : paperLandscapeOptions;
-  }, [isPanorama, isPortraitPhoto, media]);
-
-  const price = useMemo(() => {
-    const selectedOption = sizeOptions.find((option) => option.label === size);
-    if (selectedOption?.price != null) return selectedOption.price;
-
-    const unitPaper = 0.21; // EUR per cm^2
-    const unitCanvas = 0.30;
-    const area = parsedSize.w * parsedSize.h;
-    const base = media === "Canvas" ? Math.round(area * unitCanvas) : Math.round(area * unitPaper);
-    // round to nearest 5
-    return Math.round(base / 5) * 5;
-  }, [media, parsedSize, size, sizeOptions]);
+  const format = photo.orientation ?? (natural && natural.h > natural.w ? "vertical" : "horizontal");
+  const isWide = natural ? isWideRatio(natural.w, natural.h) : false;
+  const sizeOptions = useMemo(() => getSizeOptions(media, format, isWide), [media, format, isWide]);
+  const price = (sizeOptions.find((option) => option.label === size) ?? sizeOptions[0]).price;
+  // Only the sizes offered for this photo, in the same order as the size buttons.
+  const guideImages = sizeOptions.flatMap((option) => sizeGuideImages.filter((entry) => entry.label === option.label));
 
   const closestSizeOption = useMemo(() => {
     const fallback = sizeOptions[1]?.label ?? sizeOptions[0]?.label;
@@ -308,6 +245,7 @@ export default function AcquisitionOverlay({ photo, onClose }: AcquisitionOverla
                   <span>{t("acquisition.total")}</span>
                     <span>€{price}</span>
                 </div>
+                <p className="text-right text-xs text-white/50">{t("checkout.priceNote")}</p>
               </div>
             </div>
           </div>
@@ -390,7 +328,7 @@ export default function AcquisitionOverlay({ photo, onClose }: AcquisitionOverla
         </div>
       </div>
 
-      {showSizeGuide && sizeGuideImages.length > 0 && (
+      {showSizeGuide && guideImages.length > 0 && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/95 px-2 py-6 backdrop-blur-sm sm:px-4 sm:py-8">
           <button
             type="button"
@@ -406,35 +344,35 @@ export default function AcquisitionOverlay({ photo, onClose }: AcquisitionOverla
 
             <div className="mt-4 overflow-hidden rounded-[16px] bg-white/5 sm:mt-6">
               <Image
-                src={sizeGuideImages[sizeGuideIndex].image}
+                src={guideImages[sizeGuideIndex].image}
                 alt={`Size example ${sizeGuideIndex + 1}`}
                 width={600}
                 height={600}
                 className="w-full h-auto"
               />
             </div>
-            {sizeGuideImages[sizeGuideIndex].label && (
+            {guideImages[sizeGuideIndex].label && (
               <p className="mt-3 text-center text-sm font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">
-                {sizeGuideImages[sizeGuideIndex].label}
+                {guideImages[sizeGuideIndex].label}
               </p>
             )}
 
             <div className="mt-4 flex items-center justify-between">
               <button
                 type="button"
-                onClick={() => setSizeGuideIndex((i) => (i - 1 + sizeGuideImages.length) % sizeGuideImages.length)}
+                onClick={() => setSizeGuideIndex((i) => (i - 1 + guideImages.length) % guideImages.length)}
                 className="rounded-full border border-white/15 bg-white/5 px-3 py-2 text-sm text-white hover:bg-white/10"
               >
                 ‹
               </button>
 
               <div className="text-sm text-white/70">
-                {sizeGuideIndex + 1} / {sizeGuideImages.length}
+                {sizeGuideIndex + 1} / {guideImages.length}
               </div>
 
               <button
                 type="button"
-                onClick={() => setSizeGuideIndex((i) => (i + 1) % sizeGuideImages.length)}
+                onClick={() => setSizeGuideIndex((i) => (i + 1) % guideImages.length)}
                 className="rounded-full border border-white/15 bg-white/5 px-3 py-2 text-sm text-white hover:bg-white/10"
               >
                 ›

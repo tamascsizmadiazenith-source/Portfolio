@@ -35,31 +35,29 @@ export async function sendMail({ subject, text, replyTo, to }: SendMailOptions) 
     }
   }
 
-  // If SMTP env configured, try nodemailer via dynamic require (avoid static bundling)
   const smtpHost = process.env.SMTP_HOST;
   const smtpUser = process.env.SMTP_USER;
   const smtpPass = process.env.SMTP_PASS;
   const smtpPort = process.env.SMTP_PORT ? parseInt(process.env.SMTP_PORT, 10) : undefined;
   if (smtpHost && smtpUser && smtpPass) {
     try {
-      // use eval to avoid bundler resolving 'nodemailer' at build time
-      const requireFn = eval("require");
-      const nodemailer = requireFn("nodemailer");
+      const nodemailer = await import("nodemailer");
       const transporter = nodemailer.createTransport({
         host: smtpHost,
         port: smtpPort || 587,
         secure: smtpPort === 465,
         auth: { user: smtpUser, pass: smtpPass },
       });
-      await transporter.sendMail({ from, to: recipient, replyTo, subject, text });
+      // Mail servers usually reject a sender other than the signed-in account.
+      await transporter.sendMail({ from: process.env.SMTP_FROM || smtpUser, to: recipient, replyTo, subject, text });
       return true;
-    } catch {
-      // fallthrough to logging
+    } catch (error) {
+      console.error("sendMail: SMTP delivery failed", error);
     }
   }
 
-  // No mail transport configured — log so the message isn't silently lost.
-  console.error("sendMail: no SENDGRID_API_KEY or SMTP_* configured; message not delivered", {
+  // Log so the failure isn't silent.
+  console.error("sendMail: message not delivered (check SENDGRID_API_KEY or SMTP_* settings)", {
     subject,
     to: recipient,
   });

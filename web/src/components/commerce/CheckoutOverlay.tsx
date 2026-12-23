@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 import { useTranslation } from "@/i18n/dictionary";
 
@@ -45,6 +46,10 @@ export default function CheckoutOverlay({ onClose }: CheckoutOverlayProps) {
                     <div>
                       <p className="text-sm font-semibold text-white">{item.title}</p>
                       <p className="text-sm text-white/60">{t(`acquisition.materials.${item.media}`)} · {item.size}</p>
+                      <p className="text-xs text-white/45">
+                        {t(`checkout.crop.${item.crop.fit}`)}
+                        {item.crop.rotation % 360 !== 0 && `, ${t("checkout.crop.rotated")} ${((item.crop.rotation % 360) + 360) % 360}°`}
+                      </p>
                     </div>
                     <div className="flex items-center gap-3">
                       <button
@@ -86,6 +91,12 @@ export default function CheckoutOverlay({ onClose }: CheckoutOverlayProps) {
               <span>{t("checkout.orderTotal")}</span>
               <span className="text-lg font-semibold text-white">€{total}</span>
             </div>
+            <p className="mt-2 text-xs text-white/50">
+              {t("checkout.priceNote")} ·{" "}
+              <Link href="/terms" onClick={onClose} className="underline hover:text-[#D4AF37]">
+                {t("checkout.terms")}
+              </Link>
+            </p>
             {error && (
               <div className="mt-4 rounded-2xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-200">
                 {error}
